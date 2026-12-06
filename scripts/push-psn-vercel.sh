@@ -29,8 +29,8 @@ NPSSO="$(INPUT="$INPUT" node -e '
 if command -v vercel >/dev/null 2>&1; then VC=(vercel); else VC=(npx vercel); fi
 
 for env in production preview; do
-  "${VC[@]}" env rm PSN_NPSSO "$env" --yes >/dev/null 2>&1 || true
-  printf '%s' "$NPSSO" | "${VC[@]}" env add PSN_NPSSO "$env" >/dev/null
+  # --yes skips the preview "Git branch?" prompt (applies to all branches); --force overwrites.
+  printf '%s' "$NPSSO" | "${VC[@]}" env add PSN_NPSSO --environment "$env" --force --yes >/dev/null
   echo "Vercel $env updated"
 done
 
