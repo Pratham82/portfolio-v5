@@ -1,0 +1,26 @@
+{
+  allBacklogItem(sort: [{ title: ASC }]) {
+    _id
+    kind
+    title
+    creator
+    year
+    done
+    rating
+    ratingNote
+    episodes
+    volumes
+    status
+    notes
+    coverUrl
+    cover {
+      asset {
+        url
+      }
+    }
+    mentions {
+      list
+      rank
+    }
+  }
+}

@@ -25,6 +25,7 @@
   - `lib/resume.ts`: fetches the resume PDF (the Sanity resume link) and parses its Experience section into jobs and bullets.
   - `lib/now.ts`: `getNowContent()` (renders the Sanity `nowPage` body as MDX) and `getNowData()`, which calls `lib/spotify.ts` (`getTopItems`, plus the shared `getAccessToken` used by `/api/now-playing`), `lib/wakatime.ts`, `lib/football.ts` (FotMob), `lib/letterboxd.ts` (Recently watched, RSS) and `lib/favouriteFilms.ts` (top 4 from Sanity, posters from TMDB).
   - `lib/psn.ts`: `getGamesData()` loads the PlayStation trophy summary, played and owned games, and trophy progress (`psn-api`).
+  - `lib/backlog.ts`: `getBacklog()` loads the `backlogItem` documents (music, movies, anime) from Sanity and groups each section by the lists an item is on. Covers come from the item's uploaded image or its `coverUrl`.
   - `lib/blogPosts.ts`: local blog parser. `lib/links.ts`: loads `link` documents from Sanity (body rendered as MDX).
 - **`content/blogs/`**: local `.md` / `.mdx` parsed with `gray-matter`. Now and Links live in Sanity, so editing them needs no deploy.
 - **`interface/`**: TypeScript interfaces.
