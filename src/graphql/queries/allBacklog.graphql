@@ -12,6 +12,7 @@
     volumes
     status
     notes
+    spotifyUrl
     coverUrl
     cover {
       asset {

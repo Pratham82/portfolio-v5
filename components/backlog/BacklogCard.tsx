@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { CheckCircleIcon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 
 import type { BacklogKind, IBacklogItem } from "@/interface/backlog.interface";
 import { cn } from "@/lib/utils";
@@ -11,6 +12,32 @@ const PLACEHOLDER: Record<BacklogKind, string> = {
   anime: "📺",
 };
 
+/** A Spotify link opens in a new tab; items without one stay plain. */
+const Wrapper = ({
+  href,
+  label,
+  className,
+  children,
+}: {
+  href?: string;
+  label: string;
+  className: string;
+  children: ReactNode;
+}) =>
+  href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className={className}
+    >
+      {children}
+    </a>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+
 const BacklogCard = ({ item, rank }: { item: IBacklogItem; rank?: number }) => {
   const meta = [item.creator, item.year].filter(Boolean).join(" · ");
   const progress = [item.episodes, item.status].filter(Boolean).join(" · ");
@@ -18,7 +45,11 @@ const BacklogCard = ({ item, rank }: { item: IBacklogItem; rank?: number }) => {
     item.rating !== undefined ? `${item.rating}/10` : item.ratingNote;
 
   return (
-    <div className="block h-full p-3">
+    <Wrapper
+      href={item.spotifyUrl}
+      label={`${item.title} on Spotify`}
+      className="block h-full p-3"
+    >
       <div
         className={cn(
           "relative overflow-hidden rounded-lg border bg-muted shadow-sm",
@@ -79,7 +110,7 @@ const BacklogCard = ({ item, rank }: { item: IBacklogItem; rank?: number }) => {
           {progress}
         </p>
       )}
-    </div>
+    </Wrapper>
   );
 };
 
