@@ -19,6 +19,8 @@ export interface IBacklogItem {
   status?: string;
   notes?: string;
   coverUrl?: string;
+  /** Spotify album link (music). The card links to it. */
+  spotifyUrl?: string;
   mentions: IBacklogMention[];
 }
 
