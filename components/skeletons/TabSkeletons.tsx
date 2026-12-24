@@ -320,6 +320,28 @@ export const GamesSkeleton = () => (
   </Status>
 );
 
+/** `Backlog`: intro, tabs, a list heading, then a 2 / 3 column card grid. */
+export const BacklogSkeleton = () => (
+  <Status>
+    <Title className="mb-2" width="w-24" />
+    <div className="mb-6">
+      <Line line="h-5" bar="h-3.5 w-full" />
+      <Line line="h-5 sm:hidden" bar="h-3.5 w-1/3" />
+    </div>
+    <TabsListBone width="w-[260px]" />
+    <Line line="mb-2 h-6" bar="h-4 w-64" />
+    <div className="-mx-3 grid grid-cols-2 sm:grid-cols-3">
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className="p-3">
+          <Bone className="aspect-square rounded-lg" />
+          <Line line="mt-2.5 h-5" bar={cn("h-3.5", pick(i))} />
+          <Line line="mt-0.5 h-4" bar="h-3 w-24" />
+        </div>
+      ))}
+    </div>
+  </Status>
+);
+
 /** `Uses`: the Software tab, one tile per item from the same data. */
 export const UsesSkeleton = () => (
   <Status>

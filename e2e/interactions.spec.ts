@@ -88,6 +88,7 @@ test.describe("home tabs", () => {
 for (const [path, groupName, tabName] of [
   ["/now", "Personal", "Now"],
   ["/games", "Personal", "Games"],
+  ["/backlog", "Personal", "Backlog"],
   ["/skills", "Work", "Skills"],
   ["/experience", "Work", "Experience"],
   ["/home", "Work", "Experience"],
