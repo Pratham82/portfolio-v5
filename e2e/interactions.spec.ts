@@ -88,6 +88,7 @@ test.describe("home tabs", () => {
 for (const [path, groupName, tabName] of [
   ["/now", "Personal", "Now"],
   ["/games", "Personal", "Games"],
+  ["/books", "Personal", "Books"],
   ["/backlog", "Personal", "Backlog"],
   ["/skills", "Work", "Skills"],
   ["/experience", "Work", "Experience"],
@@ -102,6 +103,46 @@ for (const [path, groupName, tabName] of [
     await expectSelected(page, tabName);
   });
 }
+
+test.describe("bookshelf", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/books");
+    await settle(page);
+  });
+
+  const books = (page: Page) =>
+    page.getByTestId("home-tab-content").locator("button[aria-pressed]");
+
+  test("hovering takes a book out until the pointer leaves", async ({
+    page,
+  }) => {
+    const details = page.getByTestId("book-details");
+    const book = books(page).first();
+    const title = (await book.getAttribute("aria-label"))!.split(" by ")[0];
+
+    await book.hover();
+    await expect(details).toContainText(title);
+    await page.mouse.move(0, 0);
+    await expect(details).not.toContainText(title);
+  });
+
+  test("clicking keeps a book out, and Escape puts it back", async ({
+    page,
+  }) => {
+    const details = page.getByTestId("book-details");
+    const book = books(page).nth(1);
+    const title = (await book.getAttribute("aria-label"))!.split(" by ")[0];
+
+    await book.click();
+    await page.mouse.move(0, 0);
+    await expect(book).toHaveAttribute("aria-pressed", "true");
+    await expect(details).toContainText(title);
+
+    await page.keyboard.press("Escape");
+    await expect(book).toHaveAttribute("aria-pressed", "false");
+    await expect(details).not.toContainText(title);
+  });
+});
 
 test("links back button returns to the Links tab", async ({ page }) => {
   await page.goto(`/links/${LINK_SLUG}`);

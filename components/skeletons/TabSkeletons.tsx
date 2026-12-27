@@ -320,6 +320,21 @@ export const GamesSkeleton = () => (
   </Status>
 );
 
+/** `Books`: intro, two shelf bays (284px each), then the caption line. */
+export const BooksSkeleton = () => (
+  <Status>
+    <Title className="mb-2" width="w-20" />
+    <Line line="mb-6 h-5" bar="h-3.5 w-52" />
+    <div className="grid sm:grid-cols-2">
+      <Bone className="h-[284px] rounded-none" />
+      <Bone className="h-[284px] rounded-none" />
+    </div>
+    <div className="mt-6 min-h-12">
+      <Line line="h-4" bar="h-3 w-64" />
+    </div>
+  </Status>
+);
+
 /** `Backlog`: intro, tabs, a list heading, then a 2 / 3 column card grid. */
 export const BacklogSkeleton = () => (
   <Status>

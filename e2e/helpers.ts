@@ -12,6 +12,7 @@ export const ROUTES = [
   "/skills",
   "/uses",
   "/games",
+  "/books",
   "/now",
   "/blogs",
   `/blogs/${BLOG_SLUG}`,
