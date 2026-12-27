@@ -1,0 +1,23 @@
+{
+  allBook(sort: [{ order: ASC }, { title: ASC }]) {
+    _id
+    title
+    author
+    order
+    notes
+    spineColor
+    spineTextColor
+    pages
+    height
+    cover {
+      asset {
+        url
+        metadata {
+          dimensions {
+            aspectRatio
+          }
+        }
+      }
+    }
+  }
+}

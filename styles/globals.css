@@ -45,6 +45,9 @@
   /* Table-position bands, top to bottom: win (green), these two, loss (red). */
   --rank-mid: oklch(0.55 0.12 95);
   --rank-low: oklch(0.56 0.15 60);
+  /* The bookcase on /books: its inside, and the front edges of its boards. */
+  --shelf: oklch(0.945 0 0);
+  --shelf-edge: oklch(1 0 0);
 }
 
 /* Gray-dark rather than pure black, with a faint cool tint. */
@@ -76,6 +79,8 @@
   --loss: oklch(0.74 0.14 25);
   --rank-mid: oklch(0.86 0.14 95);
   --rank-low: oklch(0.8 0.14 65);
+  --shelf: oklch(0.31 0.006 286);
+  --shelf-edge: oklch(0.36 0.006 286);
 }
 
 @theme inline {
@@ -101,6 +106,8 @@
   --color-loss: var(--loss);
   --color-rank-mid: var(--rank-mid);
   --color-rank-low: var(--rank-low);
+  --color-shelf: var(--shelf);
+  --color-shelf-edge: var(--shelf-edge);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

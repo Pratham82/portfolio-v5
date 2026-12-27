@@ -117,6 +117,7 @@ All routes in `app/(home)` inherit `revalidate = 3600` from the layout, because 
 | `/now` | Static + ISR (1h) | Sanity `nowPage` (text + favourite films) + Spotify, WakaTime, FotMob, Letterboxd RSS, TMDB (`lib/now.ts`) |
 | `/games` | Static + ISR (1h) | PSN (`lib/psn.ts`) + `src/data/games.json` |
 | `/uses` | Static + ISR (1h) | `src/data/uses.json` |
+| `/books` | Static + ISR (1h) | Sanity `book` documents |
 | `/links` | Static + ISR (1h) | Sanity `link` documents |
 | `/links/[slug]` | Static + ISR (1h) | Sanity `link`, body rendered as MDX; `dynamicParams = true`, so links published after a deploy render on first visit |
 | `/about` | Static + ISR (1h) | Hard-coded social cards (`components/AboutMe.tsx`) |
@@ -133,6 +134,7 @@ All routes in `app/(home)` inherit `revalidate = 3600` from the layout, because 
 | Now text | Sanity `nowPage.body` (markdown rendered as MDX) | Studio → Now | Yes (webhook) |
 | Favourite films (top 4) | Sanity `nowPage.favouriteFilms`; posters looked up on TMDB | Studio → Now | Yes (webhook) |
 | Links | Sanity `link` documents | Studio → Links | Yes (webhook) |
+| Books | Sanity `book` documents | Studio → Books | Yes (webhook) |
 | Work experience | Resume PDF (Sanity resume link) | The resume | Within a day (`RESUME_REVALIDATE`) |
 | Blogs | `content/blogs/*.md(x)` | The repo | No |
 | Skills, Uses, curated games | `src/data/*` | The repo | No |

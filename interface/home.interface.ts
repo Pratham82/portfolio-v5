@@ -12,6 +12,7 @@ export enum HomePageTabs {
   ABOUTME = "About",
   USES = "Uses",
   GAMES = "Games",
+  BOOKS = "Books",
   BACKLOG = "Backlog",
   NOW = "Now",
   SKILLS = "Skills",
@@ -32,6 +33,7 @@ export const HOME_TAB_GROUPS: Record<HomeTabGroup, HomePageTabs[]> = {
   [HomeTabGroup.PERSONAL]: [
     HomePageTabs.NOW,
     HomePageTabs.GAMES,
+    HomePageTabs.BOOKS,
     HomePageTabs.BACKLOG,
     HomePageTabs.USES,
     HomePageTabs.LINKS,
@@ -47,6 +49,7 @@ export const HOME_TAB_HREF: Record<HomePageTabs, string> = {
   [HomePageTabs.BLOGS]: "/blogs",
   [HomePageTabs.NOW]: "/now",
   [HomePageTabs.GAMES]: "/games",
+  [HomePageTabs.BOOKS]: "/books",
   [HomePageTabs.BACKLOG]: "/backlog",
   [HomePageTabs.USES]: "/uses",
   [HomePageTabs.LINKS]: "/links",

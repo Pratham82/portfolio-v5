@@ -9,11 +9,11 @@
 
 ## Project Structure
 
-- **`app/`**: Routes. `layout.tsx` is the root shell (fonts, theme, header, analytics). `app/(home)/layout.tsx` wraps every home tab (hero + tab bar, `revalidate = 3600`): each tab is its own route (`/experience`, `/projects`, `/skills`, `/blogs`, `/now`, `/games`, `/uses`, `/links`, `/about`), and `/` and `/home` open Experience. Tab names, URLs and groups are defined once in `interface/home.interface.ts` (`HOME_TAB_GROUPS`, `HOME_TAB_HREF`, `getTabFromPath`). Each tab folder has a `page.tsx` and a `loading.tsx`. Detail pages (`blogs/[slug]`, `links/[slug]`) and `guides/` sit outside the group, so they have no hero.
+- **`app/`**: Routes. `layout.tsx` is the root shell (fonts, theme, header, analytics). `app/(home)/layout.tsx` wraps every home tab (hero + tab bar, `revalidate = 3600`): each tab is its own route (`/experience`, `/projects`, `/skills`, `/blogs`, `/now`, `/games`, `/books`, `/backlog`, `/uses`, `/links`, `/about`), and `/` and `/home` open Experience. Tab names, URLs and groups are defined once in `interface/home.interface.ts` (`HOME_TAB_GROUPS`, `HOME_TAB_HREF`, `getTabFromPath`). Each tab folder has a `page.tsx` and a `loading.tsx`. Detail pages (`blogs/[slug]`, `links/[slug]`) and `guides/` sit outside the group, so they have no hero.
 - **`components/`**: React components. Import each file directly; there is no barrel, because `@/components` resolves to `components.json` before the directory index.
   - `components/ui/`: shadcn/ui primitives (`button`, `badge`, `card`, `separator`, `tabs`, `tooltip`) plus `hover-list` (Aceternity-style hover highlight) and `hero-washes`.
   - `components/SiteHeader.tsx`: the header on every page except `/guides`. It holds the theme toggle.
-  - `components/sections/`: the Experience / Projects / Blogs / Uses / Games / Now views, rendered by the tab routes in `app/(home)/`.
+  - `components/sections/`: the Experience / Projects / Blogs / Uses / Games / Books / Backlog / Now views, rendered by the tab routes in `app/(home)/`.
   - `components/now/`: the Now widgets (`OnRepeat`, `CodingStats`, `Football`, `FavouriteFilms`, `Movies`), each wrapped in `Widget`.
   - `components/skeletons/TabSkeletons.tsx`: one loading skeleton per tab, used by each `app/(home)/<tab>/loading.tsx`. Each mirrors its tab's wrappers, row heights and grid columns so it takes the same space at every width (Skills and Uses render from the same static data). Update the matching skeleton when a tab's layout changes.
   - `components/home/HomeShell.tsx`: the hero, tab bar and mobile menu, rendered by `app/(home)/layout.tsx` so it stays mounted while tabs change. `src/hooks/useTabs.ts` reads the selected tab from the URL; tabs are `<Link scroll={false}>`s.
@@ -26,6 +26,7 @@
   - `lib/now.ts`: `getNowContent()` (renders the Sanity `nowPage` body as MDX) and `getNowData()`, which calls `lib/spotify.ts` (`getTopItems`, plus the shared `getAccessToken` used by `/api/now-playing`), `lib/wakatime.ts`, `lib/football.ts` (FotMob), `lib/letterboxd.ts` (Recently watched, RSS) and `lib/favouriteFilms.ts` (top 4 from Sanity, posters from TMDB).
   - `lib/psn.ts`: `getGamesData()` loads the PlayStation trophy summary, played and owned games, and trophy progress (`psn-api`).
   - `lib/backlog.ts`: `getBacklog()` loads the `backlogItem` documents (music, movies, anime) from Sanity and groups each section by the lists an item is on. Covers come from the item's uploaded image or its `coverUrl`.
+  - `lib/books.ts`: `getBooks()` loads the `book` documents from Sanity for the 3D shelf on `/books` (`components/books/`, CSS 3D transforms only). Spine colours, thickness (`pages`) and height come from Sanity; a book without a cover image gets a plain one in its spine colours.
   - `lib/blogPosts.ts`: local blog parser. `lib/links.ts`: loads `link` documents from Sanity (body rendered as MDX).
 - **`content/blogs/`**: local `.md` / `.mdx` parsed with `gray-matter`. Now and Links live in Sanity, so editing them needs no deploy.
 - **`interface/`**: TypeScript interfaces.
@@ -33,7 +34,7 @@
 
 ## Design System
 
-- **Colors:** use the semantic tokens defined in `styles/globals.css` (`bg-background`, `bg-card`, `text-muted-foreground`, `border-border`, `bg-accent`, and so on), not raw palette classes like `gray-*` or `slate-*`. The `/guides/ai-guide` page is the one exception; it keeps its own hardcoded dark theme. The only hues are `win` / `loss` (`bg-win/15 text-win`) for match results, plus `rank-mid` / `rank-low` for the green → yellow → amber → red standings bands, all on the Now page's football widget.
+- **Colors:** use the semantic tokens defined in `styles/globals.css` (`bg-background`, `bg-card`, `text-muted-foreground`, `border-border`, `bg-accent`, and so on), not raw palette classes like `gray-*` or `slate-*`. The `/guides/ai-guide` page is the one exception; it keeps its own hardcoded dark theme. The only hues are `win` / `loss` (`bg-win/15 text-win`) for match results, plus `rank-mid` / `rank-low` for the green → yellow → amber → red standings bands, all on the Now page's football widget. The bookcase on `/books` uses `shelf` / `shelf-edge`, and each book's own colours from Sanity.
 - **Theme:** dark is the default (`defaultTheme="dark"` in `app/providers.tsx`). It is a neutral gray-dark, not pure black. Read `resolvedTheme` from `useTheme()`, never `theme`, because `theme` can be `"system"`.
 - **Fonts:** Geist Sans for text (`font-sans`) and Geist Mono for accents like dates, tags and labels (`font-mono`). Both load through the `geist` package in `app/layout.tsx`.
 - **Code blocks** stay dark in both themes (the `--code` token), because night-owl assumes a dark background.
