@@ -49,8 +49,8 @@ export interface IGamesData {
   summary: ITrophySummary;
   /** Most recently played games, newest first. */
   recent: ILibraryGame[];
-  /** Played games (by playtime), then owned-but-unplayed (by name). */
-  library: ILibraryGame[];
+  // /** Played games (by playtime), then owned-but-unplayed (by name). */
+  // library: ILibraryGame[];
   /** Trophy sets, most recently updated first. */
   trophies: ITrophyTitle[];
 }

@@ -2,7 +2,7 @@ import {
   type AuthorizationPayload,
   exchangeAccessCodeForAuthTokens,
   exchangeNpssoForAccessCode,
-  getPurchasedGames,
+  // getPurchasedGames,
   getUserPlayedGames,
   getUserTitles,
   getUserTrophiesForSpecificTitle,
@@ -149,13 +149,15 @@ const getTrophyProgressByTitleId = async (
   return progress;
 };
 
-/** Owned games, minus pre-orders and expired PS Plus claims. */
-const getOwnedGames = async (auth: AuthorizationPayload) => {
-  const { data } = await getPurchasedGames(auth, { size: 500, start: 0 });
-  return data.purchasedTitlesRetrieve.games.filter(
-    (game) => game.isActive && !game.isPreOrder,
-  );
-};
+// Library is hidden: its data must not reach the browser. To restore it,
+// uncomment the library code here, in Games.tsx and in games.interface.ts.
+// /** Owned games, minus pre-orders and expired PS Plus claims. */
+// const getOwnedGames = async (auth: AuthorizationPayload) => {
+//   const { data } = await getPurchasedGames(auth, { size: 500, start: 0 });
+//   return data.purchasedTitlesRetrieve.games.filter(
+//     (game) => game.isActive && !game.isPreOrder,
+//   );
+// };
 
 /**
  * Loads my PlayStation profile on the server. Returns `null` (and logs) when
@@ -169,15 +171,15 @@ export const getGamesData = async (): Promise<IGamesData | null> => {
 
   try {
     const auth = await getAuth(PSN_NPSSO);
-    const [summary, played, trophyTitles, owned] = await Promise.all([
+    const [summary, played, trophyTitles /* , owned */] = await Promise.all([
       getUserTrophyProfileSummary(auth, "me"),
       getAllPlayedGames(auth),
       getAllTrophyTitles(auth),
-      // The library still works from played games if this one fails.
-      getOwnedGames(auth).catch((error) => {
-        console.error("psn: purchased games:", error);
-        return [];
-      }),
+      // // The library still works from played games if this one fails.
+      // getOwnedGames(auth).catch((error) => {
+      //   console.error("psn: purchased games:", error);
+      //   return [];
+      // }),
     ]);
     const progressByTitleId = await getTrophyProgressByTitleId(
       auth,
@@ -215,29 +217,29 @@ export const getGamesData = async (): Promise<IGamesData | null> => {
     }
     const playedGames = [...playedByName.values()];
 
-    // A played game's concept lists every edition's title ID, which catches
-    // owned copies sold under another name ("Days Gone: Remastered").
-    const playedTitleIds = new Set(
-      played.flatMap((game) => [
-        game.titleId,
-        ...(game.concept?.titleIds ?? []),
-      ]),
-    );
-    // Owned games appear once per platform version; keep one per name.
-    const seen = new Set(playedByName.keys());
-    const unplayedGames: ILibraryGame[] = [];
-    for (const game of owned) {
-      const key = nameKey(game.name);
-      if (playedTitleIds.has(game.titleId) || seen.has(key)) continue;
-      seen.add(key);
-      unplayedGames.push({
-        titleId: game.titleId,
-        name: game.name,
-        imageUrl: game.image.url,
-        platform: game.platform === "PS5" ? "PS5" : "PS4",
-        psPlus: game.membership === "PS_PLUS",
-      });
-    }
+    // // A played game's concept lists every edition's title ID, which catches
+    // // owned copies sold under another name ("Days Gone: Remastered").
+    // const playedTitleIds = new Set(
+    //   played.flatMap((game) => [
+    //     game.titleId,
+    //     ...(game.concept?.titleIds ?? []),
+    //   ]),
+    // );
+    // // Owned games appear once per platform version; keep one per name.
+    // const seen = new Set(playedByName.keys());
+    // const unplayedGames: ILibraryGame[] = [];
+    // for (const game of owned) {
+    //   const key = nameKey(game.name);
+    //   if (playedTitleIds.has(game.titleId) || seen.has(key)) continue;
+    //   seen.add(key);
+    //   unplayedGames.push({
+    //     titleId: game.titleId,
+    //     name: game.name,
+    //     imageUrl: game.image.url,
+    //     platform: game.platform === "PS5" ? "PS5" : "PS4",
+    //     psPlus: game.membership === "PS_PLUS",
+    //   });
+    // }
 
     return {
       summary: {
@@ -247,10 +249,10 @@ export const getGamesData = async (): Promise<IGamesData | null> => {
         earned: toCounts(summary.earnedTrophies),
       },
       recent: [...playedGames].sort(byLastPlayed).slice(0, RECENT_COUNT),
-      library: [
-        ...[...playedGames].sort((a, b) => (b.hours ?? 0) - (a.hours ?? 0)),
-        ...unplayedGames.sort((a, b) => a.name.localeCompare(b.name)),
-      ],
+      // library: [
+      //   ...[...playedGames].sort((a, b) => (b.hours ?? 0) - (a.hours ?? 0)),
+      //   ...unplayedGames.sort((a, b) => a.name.localeCompare(b.name)),
+      // ],
       trophies: trophyTitles
         .map(toTrophyTitle)
         .sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated)),

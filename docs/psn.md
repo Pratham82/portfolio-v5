@@ -34,7 +34,7 @@ set -a; source .env; set +a
 node --input-type=module -e 'import * as p from "psn-api"; const a = await p.exchangeAccessCodeForAuthTokens(await p.exchangeNpssoForAccessCode(process.env.PSN_NPSSO)); console.log((await p.getUserTrophyProfileSummary(a, "me")).trophyLevel);'
 ```
 
-It prints your trophy level. Then, with `npm run dev` running, open `/games`. You should see the trophy summary and the Recent / Favourites / Library / Trophies tabs. If you only see Favourites and "PlayStation data is unavailable right now", the dev server log says why (lines start with `psn:`; see [Troubleshooting](#troubleshooting)).
+It prints your trophy level. Then, with `npm run dev` running, open `/games`. You should see the trophy summary and the Recent / Favourites / Trophies tabs. If you only see Favourites and "PlayStation data is unavailable right now", the dev server log says why (lines start with `psn:`; see [Troubleshooting](#troubleshooting)).
 
 ## 4. Production (Vercel)
 
@@ -101,7 +101,7 @@ Covers come from `image.api.playstation.com` and trophy icons from `psnobj.prod.
 |---------|----------------|
 | Trophy summary | `getUserTrophyProfileSummary` |
 | Recent | The 6 most recently played games |
-| Library | Played games (by playtime), then owned games not yet played. Media apps (Netflix, Spotify, YouTube, ...) are filtered out, PS4/PS5 copies of a game are merged, and other editions of a played game are dropped using its `concept.titleIds`. |
+| Library (hidden: commented out in `lib/psn.ts`, `Games.tsx` and `games.interface.ts`) | Played games (by playtime), then owned games not yet played. Media apps (Netflix, Spotify, YouTube, ...) are filtered out, PS4/PS5 copies of a game are merged, and other editions of a played game are dropped using its `concept.titleIds`. |
 | Progress on game cards | `getUserTrophiesForSpecificTitle`, an exact title ID → trophy set match. Names differ between endpoints ("Alan Wake 2" vs "Alan Wake II"), so name matching isn't reliable. |
 | Trophies tab | `getUserTitles`, most recently updated first |
 | Favourites | Hand-written in `src/data/games.json` |
