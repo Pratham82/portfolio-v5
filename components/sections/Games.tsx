@@ -13,7 +13,8 @@ import { favouriteGames } from "@/src/data/games";
 enum GamesTab {
   RECENT = "Recent",
   FAVOURITES = "Favourites",
-  LIBRARY = "Library",
+  // Hidden: I don't want to share my library. Also commented out in lib/psn.ts.
+  // LIBRARY = "Library",
   TROPHIES = "Trophies",
 }
 
@@ -76,12 +77,12 @@ const Games = ({ games }: { games: IGamesData | null }) => (
           <TabsList className="mb-6">
             <TabsTrigger value={GamesTab.RECENT}>Recent</TabsTrigger>
             <TabsTrigger value={GamesTab.FAVOURITES}>Favourites</TabsTrigger>
-            <TabsTrigger value={GamesTab.LIBRARY}>
+            {/* <TabsTrigger value={GamesTab.LIBRARY}>
               Library
               <span className="font-mono text-xs text-muted-foreground">
                 {games.library.length}
               </span>
-            </TabsTrigger>
+            </TabsTrigger> */}
             <TabsTrigger value={GamesTab.TROPHIES}>Trophies</TabsTrigger>
           </TabsList>
           <TabsContent value={GamesTab.RECENT}>
@@ -90,9 +91,9 @@ const Games = ({ games }: { games: IGamesData | null }) => (
           <TabsContent value={GamesTab.FAVOURITES}>
             <Favourites />
           </TabsContent>
-          <TabsContent value={GamesTab.LIBRARY}>
+          {/* <TabsContent value={GamesTab.LIBRARY}>
             <GameGrid id="library" games={games.library} />
-          </TabsContent>
+          </TabsContent> */}
           <TabsContent value={GamesTab.TROPHIES}>
             <HoverList className="grid">
               {games.trophies.map((title) => (
